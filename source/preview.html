@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Profile preview</title>
+<style>
+@font-face{font-family:"Mona Sans VF";src:url(/source/node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-standard-normal.woff2);font-weight:200 900;font-stretch:75% 125%}
+html[data-t=dark]{--bg:#0d1117;--fg:#f0f6fc;--mut:#9198a1;--line:#3d444d;--soft:#3d444db3;--row:#151b23;--link:#4493f8;--btn:#212830;--head:#010409;color-scheme:dark}
+html[data-t=light]{--bg:#fff;--fg:#1f2328;--mut:#59636e;--line:#d1d9e0;--soft:#d1d9e0b3;--row:#f6f8fa;--link:#0969da;--btn:#f6f8fa;--head:#f6f8fa;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Mona Sans VF",-apple-system,sans-serif}
+header{height:64px;background:var(--head);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 32px;font-weight:600}
+main{max-width:1280px;margin:24px auto;padding:0 32px;display:grid;grid-template-columns:296px minmax(0,1fr);gap:24px}
+aside i{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:var(--btn);border:1px solid var(--line)}aside i img{display:block;width:100%;height:100%;border-radius:50%}aside h1{font-size:24px;line-height:1.25;margin:16px 0 0}aside .u{font-size:20px;color:var(--mut);font-weight:300}aside p{font-size:16px}
+.box{border:1px solid var(--line);border-radius:6px;padding:24px}.path{font:12px ui-monospace,monospace;margin-bottom:16px}
+.markdown-body{font-size:14px;line-height:1.5;word-wrap:break-word}.markdown-body p,.markdown-body table,.markdown-body details,.markdown-body pre{margin:0 0 16px}.markdown-body a{color:var(--link);text-decoration:underline;text-underline-offset:.2rem}.markdown-body img{max-width:100%;box-sizing:content-box}
+.markdown-body table{display:block;width:max-content;max-width:100%;overflow:auto;border-spacing:0;border-collapse:collapse}.markdown-body th,.markdown-body td{padding:6px 13px;border:1px solid var(--line)}.markdown-body tr{border-top:1px solid var(--soft)}.markdown-body tr:nth-child(2n){background:var(--row)}.markdown-body summary{cursor:pointer}.markdown-body pre{max-height:120px;overflow:auto;background:var(--row);padding:16px}
+@media(max-width:1011px){main{padding:0 24px;grid-template-columns:256px minmax(0,1fr)}}
+@media(max-width:767px){main{grid-template-columns:minmax(0,1fr);padding:0 16px}aside{display:grid;grid-template-columns:72px 1fr;gap:0 16px;align-items:center}aside i{grid-row:span 2}aside p{grid-column:1/-1}.box{padding:16px}}
+</style></head><body><header>Nobody-KnowsBetter</header><main><aside><i><img src="https://github.com/Nobody-KnowsBetter.png?size=592" alt=""></i><h1>Himank Kaushik</h1><div class="u">Nobody-KnowsBetter</div></aside>
+<div><div class="box"><div class="path">Nobody-KnowsBetter<span style="color:var(--mut)"> / </span>README<span style="color:var(--mut)">.md</span></div><article class="markdown-body" id="r"></article></div></div></main>
+<script type="module">
+import { marked } from '/source/node_modules/marked/lib/marked.esm.js';
+const q=new URLSearchParams(location.search),t=q.get('t')||'dark';document.documentElement.dataset.t=t;
+const md=await (await fetch('/README.md')).text(); let h=marked.parse(md).replaceAll('./assets/','/assets/');
+// GitHub's own script turns a theme source on or off to match the reader's setting.
+h=h.replaceAll('media="(prefers-color-scheme: dark)"',`media="${t==='dark'?'all':'not all'}"`); document.getElementById('r').innerHTML=h;
+</script></body></html>
