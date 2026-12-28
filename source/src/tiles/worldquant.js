@@ -24,9 +24,11 @@ export function worldquant(phone) {
   const cells = Array.from({ length: cols * rows }, (_, i) => word.has((i % cols + .5) * k, (Math.floor(i / cols) + .5) * k)), signal = (x, y) => x < cols && cells[y * cols + x], tileSize = P * k;
   // Moving dots at the bottom, still ones on top with holes in the shape of the word. A clip or a
   // mask would be simpler, but both have soft edges, and in a still picture those trace the letters.
-  const found = cells.flatMap((on, i) => on ? [[i % cols * k, Math.floor(i / cols) * k]] : []), span = i => [Math.min(...found.map(c => c[i])), Math.max(...found.map(c => c[i])) + k], [x0, x1] = span(0), [y0, y1] = span(1), copies = [];
-  for (let y = Math.floor(y0 / tileSize) - 2; y * tileSize < y1; y++) for (let x = Math.floor(x0 / tileSize); x * tileSize < x1; x++) copies.push(`<use href="#dots" x="${x * tileSize}" y="${y * tileSize}"/>`);
-  t.defs(`<clipPath id="strip"><rect width="${w}" height="${h}"/></clipPath><path id="dots" d="${runs(P, P, (x, y) => x < P && move[y * P + x], k)}"/>`);
+  const found = cells.flatMap((on, i) => on ? [[i % cols, Math.floor(i / cols)]] : []), span = i => [Math.min(...found.map(c => c[i])), Math.max(...found.map(c => c[i])) + 1], [x0, x1] = span(0), [y0, y1] = span(1), copies = [];
+  // The moving dots stop where the word stops. If they reached the edge of the picture, they would show there.
+  const across = Math.ceil((x1 - x0) / P), wide = Math.ceil((x1 - x0) / across);
+  for (let y = Math.floor(y0 / P) - 2; y * P < y1; y++) for (let i = 0; i < across; i++) copies.push(`<use href="#dots" x="${(x0 + i * wide) * k}" y="${y * tileSize}"/>`);
+  t.defs(`<clipPath id="strip"><rect width="${w}" height="${h}"/></clipPath><path id="dots" d="${runs(wide, P, (x, y) => x < wide && move[y * P + x], k)}"/>`);
   t.add(`<g clip-path="url(#strip)" shape-rendering="crispEdges"><rect width="${w}" height="${h}" fill="${PAPER}"/><g class="drift" fill="${DOT}">${copies.join('')}</g><rect class="stop" width="${w}" height="${h}" fill="${RED}"/>
     <path fill="${PAPER}" d="${runs(cols, rows, (x, y) => x < cols && !signal(x, y), k)}"/><path fill="${DOT}" d="${runs(cols, rows, (x, y) => x < cols && !signal(x, y) && open(x, y) && still[y * cols + x], k)}"/></g>`);
   // Eight seconds of drift, then a stop. While it stands still there is nothing to see.
